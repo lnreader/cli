@@ -3,10 +3,15 @@ import * as cheerio from 'cheerio';
 import dayjs from 'dayjs';
 import * as htmlparser2 from 'htmlparser2';
 import urlencode from 'urlencode';
-import { defaultCover, NovelStatus } from '../../types/constants.js';
+import {
+  defaultCover,
+  NovelStatus,
+  PluginError,
+} from '../../types/constants.js';
 import { FilterTypes } from '../../types/filters.js';
 import { UnshimmedImportError } from '../errors.js';
 import { createFetchShim, type FetchShimDeps } from './fetch.js';
+import * as pluginError from './pluginError.js';
 import { PluginStorage, WebStorage } from './storage.js';
 
 export type ShimDeps = FetchShimDeps & {
@@ -30,7 +35,7 @@ export const isUrlAbsolute = (url: string): boolean => {
 /** Builds the module table a single plugin can `require`. */
 export function createShims(deps: ShimDeps) {
   const fetchShim = createFetchShim(deps);
-  const constants = { NovelStatus, defaultCover };
+  const constants = { NovelStatus, PluginError, defaultCover };
   const modules: Record<string, unknown> = {
     '@libs/fetch': fetchShim,
     '@libs/storage': {
@@ -43,6 +48,7 @@ export function createShims(deps: ShimDeps) {
     '@libs/filterInputs': { FilterTypes },
     '@libs/isAbsoluteUrl': { isUrlAbsolute },
     '@libs/aes': { gcm },
+    '@libs/pluginError': pluginError,
     '@/types/constants': constants,
     cheerio: cheerio,
     htmlparser2: htmlparser2,
