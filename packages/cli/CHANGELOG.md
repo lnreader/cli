@@ -1,5 +1,13 @@
 # @lnreader/cli
 
+## 0.1.3
+
+### Patch Changes
+
+- b88d4c4: Support plugins that import `@libs/pluginError`, such as NovelFire and NovelPhoenix.
+- Updated dependencies [b88d4c4]
+  - @lnreader/plugin-runtime@0.1.3
+
 ## 0.1.2
 
 ### Patch Changes
